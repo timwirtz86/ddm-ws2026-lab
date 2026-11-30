@@ -11,6 +11,11 @@ library and the installation stay the same.
 | 1 | Standard clustering algorithms: dataset, attributes, distances | `notebooks/lecture01/` (01–02) |
 | 2 | Clustering continued: algorithms, evaluation, DBSCAN, explaining clusters, homework; then topic modelling | `notebooks/lecture02/` (03–06) |
 
+**Solutions (dataset `penguins` only):** worked solutions of notebooks 01–03 are in
+`notebooks/lecture01/solutions_penguins/` and `notebooks/lecture02/solutions_penguins/`. Running
+them in the order 01, 02, 03 writes the penguin results to `data/processed/` (and overwrites
+your own penguin results there), so that you can continue with `04_beyond.ipynb`.
+
 In the clustering labs we cluster a real dataset step by step and write the important parts
 ourselves: preprocessing, distance measures (including the Gower distance for mixed attribute
 types), agglomerative clustering and k-medoids. Then we evaluate the results, try DBSCAN and
