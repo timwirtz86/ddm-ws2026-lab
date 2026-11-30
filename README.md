@@ -178,6 +178,29 @@ git pull
 git stash pop
 ```
 
+`git stash` puts your changes aside, `git pull` gets the new version, `git stash pop` puts your
+changes back on top of it. Then simply continue working. Check with `git status`: your notebooks
+show as `modified`, nothing else.
+
+If `git stash pop` reports a **conflict** (you changed the very lines we changed, e.g. in
+`04_beyond.ipynb`), keep your own version of that notebook and continue with it. Replace the path
+by the one `git status` shows as *both modified*:
+
+```bash
+git checkout --theirs -- notebooks/lecture02/04_beyond.ipynb
+git reset
+git stash drop
+```
+
+(After `git stash pop`, *theirs* means your stashed changes.) Your work is complete again; only
+our fix in that one notebook is missing, which you can copy from GitHub if you need it.
+
+> **Update for Lecture 2 (30.11.2026):** `git pull` brings notebook `06_topics.ipynb`, its data in
+> `data/topics/`, the penguin solutions of notebooks 01–03 and a small fix in `04_beyond.ipynb`
+> (Task 2 no longer stops "Run All"). If you already worked in `04_beyond.ipynb`, `git pull`
+> stops with *"Your local changes … would be overwritten"*: use the three commands above.
+> No new packages: `uv sync` is not needed.
+
 > **Update after Lecture 1 (23.11.2026):** the notebooks moved into one folder per lecture
 > (`notebooks/lecture01/`, `notebooks/lecture02/`) and the repository was renamed from
 > `ddm-ws2026-clustering-lab` to `ddm-ws2026-lab`. If you worked in `01_dataset.ipynb` or
@@ -201,7 +224,7 @@ prints a `NOTICE` and continues with a simple baseline, so we never get stuck.
 | 2 | `lecture02/03_clustering.ipynb` | B6 | 25 min | **agglomerative clustering**, **k-medoids** (optional: k-means with our distance) |
 | 2 | `lecture02/04_beyond.ipynb` | B7–B9 | 30 min | silhouette, ARI, elbow; DBSCAN; cluster profiles and a surrogate tree |
 | 2 | `lecture02/05_homework.ipynb` | B10 | homework | apply **DBSCAN** to our dataset and test it against the other methods, incl. "structure or artefact?" |
-| 2 | `lecture02/06_topics.ipynb` | Part 6, homework | 6 min + 17 min at home | topics in newsgroup texts: LDA, and the steps of BERTopic (HDBSCAN on embeddings, **c-TF-IDF**); no GPU needed |
+| 2 | `lecture02/06_topics.ipynb` | Part 6, homework | 10 min + 17 min at home | topics in newsgroup texts: LDA, and the steps of BERTopic (HDBSCAN on embeddings, **c-TF-IDF**); no GPU needed |
 
 Every TODO function has a check cell below it that prints one line per test:
 `PASS`, `FAIL` (with the reason), `TODO` (not implemented yet) or `ERROR` (with the traceback).
