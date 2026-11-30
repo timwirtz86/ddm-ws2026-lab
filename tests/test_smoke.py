@@ -151,3 +151,12 @@ def test_pandas_strings_are_supported():
     """pandas 3 stores text as the 'str' dtype; the loaders must keep working with it."""
     df = ddm.load_dataset("students")
     assert pd.api.types.is_string_dtype(df["school"])
+
+
+def test_newsgroups_load():
+    ng = ddm.load_newsgroups()
+    n = len(ng.target)
+    assert n == 3159 and len(ng.groups) == 6
+    assert ng.counts.shape == (n, len(ng.words))
+    assert ng.embeddings.shape == (n, 384) and ng.umap5.shape == (n, 5) and ng.umap2.shape == (n, 2)
+    assert ng.counts.max() > 1 and np.isfinite(ng.umap5).all()

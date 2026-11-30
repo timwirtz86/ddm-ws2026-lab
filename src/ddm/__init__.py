@@ -10,6 +10,7 @@ implemented by you in the notebooks.
 from ddm.checks import check
 from ddm.datasets import DATASETS, dataset_info, list_datasets, load_dataset, numeric_summary
 from ddm.processed import load_array, load_json, processed_dir, save_array, save_json
+from ddm.topics import Newsgroups, load_newsgroups
 from ddm.toy import load_toy_village
 from ddm.viz import (
     plot_clusters_2d,
@@ -21,12 +22,14 @@ from ddm.viz import (
 
 __all__ = [
     "DATASETS",
+    "Newsgroups",
     "check",
     "dataset_info",
     "list_datasets",
     "load_array",
     "load_dataset",
     "load_json",
+    "load_newsgroups",
     "load_toy_village",
     "numeric_summary",
     "plot_clusters_2d",

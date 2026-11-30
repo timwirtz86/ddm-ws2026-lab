@@ -65,3 +65,16 @@ of the math course at two Portuguese secondary schools. 33 attributes of every t
 (e.g. `Medu`, `studytime`, `famrel` on 1-5 scales) and numeric (`age`, `absences`, grades
 `G1`, `G2`, `G3` on 0-20). The meaning of every code is in `student.txt`. Only the math file of the
 original dataset is included (the Portuguese course file `student-por.csv` is not).
+
+## newsgroups - Twenty Newsgroups (six groups, notebook 06)
+
+| | |
+|---|---|
+| Source | https://archive.ics.uci.edu/dataset/113/twenty+newsgroups, read with scikit-learn's `fetch_20newsgroups` |
+| Licence | CC BY 4.0 (as stated by UCI) |
+| Citation | Mitchell, T. (1997). Twenty Newsgroups [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5C323 |
+| File | `topics/newsgroups6.npz` - derived data, not the original texts |
+
+Changes: training texts of six groups with at least 20 words; headers, footers and quotes removed. We store
+word counts (words of at least three letters in at least 5 texts and at most half of the texts, English stop words
+removed), sentence embeddings (all-MiniLM-L6-v2) and UMAP coordinates.
